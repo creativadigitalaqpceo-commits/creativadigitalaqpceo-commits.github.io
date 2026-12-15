@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Creativa Comercios</title>
+</head>
+<body>
+  <script type="module">
+    // Redirect user-site root → project app, preserving query string (?tienda=...)
+    const target = '/creativa-comercios/' + window.location.search;
+    window.location.replace(target);
+  </script>
+</body>
+</html>
