@@ -2,21 +2,34 @@
 <html lang="es">
 <head>
   <meta charset="utf-8" />
-  <title>Creativa Comercios</title>
+  <title>Creativa Bienes Raices</title>
 </head>
 <body>
   <script type="module">
-    // Redirect user-site root → project app, preserving query string (?tienda=...)
-    // and converting fragment (#catalogo-makrohouse) into ?tienda=catalogo-makrohouse
+    // Redirect user-site root → Creativa Bienes Raices app (creativa-inmobilliaria).
+    // Converts fragment (#catalogo-<slug>, #p-<slug>-<propId>) into ?tienda= & ?prop= query params.
     (function () {
       var hash = window.location.hash.replace(/^#/, '');
       var qs = window.location.search;
-      var sep = qs ? '&' : '?';
-      if (hash) {
-        qs = qs + sep + 'tienda=' + encodeURIComponent(hash);
+      function add(param, value) {
+        var sep = qs ? '&' : '?';
+        qs = qs + sep + param + '=' + encodeURIComponent(value);
       }
-      var target = '/creativa-comercios/' + qs;
-      window.location.replace(target);
+      if (hash.startsWith('catalogo-')) {
+        add('tienda', hash.slice('catalogo-'.length));
+      } else if (hash.startsWith('p-')) {
+        var rest = hash.slice(2);
+        var dash = rest.indexOf('-');
+        if (dash > 0) {
+          add('tienda', rest.slice(0, dash));
+          add('prop', rest.slice(dash + 1));
+        } else {
+          add('tienda', rest);
+        }
+      } else if (hash) {
+        add('tienda', hash);
+      }
+      window.location.replace('/creativa-inmobilliaria/' + qs);
     })();
   </script>
 </body>
