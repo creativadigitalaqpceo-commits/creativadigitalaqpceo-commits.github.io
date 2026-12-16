@@ -7,8 +7,17 @@
 <body>
   <script type="module">
     // Redirect user-site root → project app, preserving query string (?tienda=...)
-    const target = '/creativa-comercios/' + window.location.search;
-    window.location.replace(target);
+    // and converting fragment (#catalogo-makrohouse) into ?tienda=catalogo-makrohouse
+    (function () {
+      var hash = window.location.hash.replace(/^#/, '');
+      var qs = window.location.search;
+      var sep = qs ? '&' : '?';
+      if (hash) {
+        qs = qs + sep + 'tienda=' + encodeURIComponent(hash);
+      }
+      var target = '/creativa-comercios/' + qs;
+      window.location.replace(target);
+    })();
   </script>
 </body>
 </html>
